@@ -1,19 +1,10 @@
-version: '2.0'
 services:
   bot:
     build: .
-    ports:
-      - 3000:3000
-    volumes:
-      - .:/home/pwuser/redashbot
-    environment:
-      - DEBUG
-      - REDASH_HOST
-      - REDASH_HOST_ALIAS
-      - REDASH_API_KEY
-      - REDASH_HOSTS_AND_API_KEYS
-      - SLACK_BOT_TOKEN
-      - SLACK_SIGNING_SECRET
-      - PORT
-      - BROWSER
-      - SLEEP_TIME
+    restart: unless-stopped
+    # Settings are read from .env (copy .env.example to .env and fill it in).
+    env_file: .env
+    # Only needed when NOT using Socket Mode (SLACK_APP_TOKEN unset).
+    # Put it behind a TLS reverse proxy instead of exposing it directly.
+    # ports:
+    #   - 3000:3000

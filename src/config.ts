@@ -1,4 +1,4 @@
-export type Engine = 'chromium' | 'firefox' | 'webkit' | 'lambda-chromium'
+export type Engine = 'chromium' | 'firefox' | 'webkit'
 type Hosts = {
   [host: string]: {
     alias: string
@@ -9,6 +9,7 @@ export type Config = {
   port: number
   token: string
   signingSecret: string
+  appToken?: string
   hosts: Hosts
   browser: Engine
   sleep: number
@@ -49,6 +50,7 @@ if (process.env.REDASH_HOST) {
 export const config: Config = {
   token: process.env.SLACK_BOT_TOKEN!,
   signingSecret: process.env.SLACK_SIGNING_SECRET!,
+  appToken: process.env.SLACK_APP_TOKEN || undefined,
   port: process.env.PORT ? parseInt(process.env.PORT) : 3000,
   browser: (process.env.BROWSER || 'chromium') as Engine,
   sleep: process.env.SLEEP_TIME ? parseFloat(process.env.SLEEP_TIME) : 1000,
