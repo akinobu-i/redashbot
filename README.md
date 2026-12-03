@@ -64,6 +64,10 @@ Slack's bot token.
 
 Slack's sigining secret.
 
+### SLACK_APP_TOKEN (optional, recommended)
+
+App-level token (`xapp-...`, scope `connections:write`). When set, the bot runs in [Socket Mode](https://api.slack.com/apis/socket-mode) and no inbound HTTP port / Request URL is needed. Enable Socket Mode in your Slack app settings.
+
 ### REDASH_HOST and REDASH_API_KEY (optional)
 
 Redash's URL and its API Key.

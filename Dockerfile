@@ -1,19 +1,19 @@
-FROM mcr.microsoft.com/playwright:bionic
+# Keep the image tag in sync with the "playwright" version in package.json.
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
 USER root
-RUN apt-get update -y --fix-missing && apt-get install -y fonts-noto
+RUN apt-get update -y \
+  && apt-get install -y --no-install-recommends fonts-noto-cjk \
+  && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /home/pwuser/redashbot
 WORKDIR /home/pwuser/redashbot
-
-COPY package.json /home/pwuser/redashbot
-COPY package-lock.json /home/pwuser/redashbot
-
-RUN npm install
+RUN chown pwuser:pwuser /home/pwuser/redashbot
 
 USER pwuser
-COPY . /home/pwuser/redashbot
+COPY --chown=pwuser:pwuser package.json package-lock.json ./
+RUN npm ci --omit=dev
 
+COPY --chown=pwuser:pwuser . .
 
 EXPOSE 3000
 CMD [ "npm", "start" ]

@@ -1,14 +1,9 @@
 import playwright, { LaunchOptions } from 'playwright'
-import * as lambdaPlaywright from 'playwright-aws-lambda'
 import sleep from 'await-sleep'
 import { config, Engine } from './config'
 
 async function launch(engine: Engine, options?: LaunchOptions) {
-  if (engine === 'lambda-chromium') {
-    return await lambdaPlaywright.launchChromium(options)
-  } else {
-    return await playwright[engine].launch(options)
-  }
+  return await playwright[engine].launch(options)
 }
 
 export class Browser {
@@ -18,7 +13,7 @@ export class Browser {
   constructor(options?: LaunchOptions) {
     this.browser = null
     this.options = options || {
-      args: ['--disable-dev-shm-usage', '--no-sandbox'],
+      args: ['--disable-dev-shm-usage'],
     }
   }
 
